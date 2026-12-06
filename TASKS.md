@@ -28,14 +28,12 @@ _(kosong)_
 - Model dan relasi Eloquent.
 - Selesai jika: `migrate:fresh` sukses di MySQL 8 dan penulisan `kuota_terisi > kuota_maks` langsung lewat SQL ditolak.
 
-## Backlog
-
-### Fase 1 — Database dan data
-
 **T-03 Seeder data bernama**
 - Seed sesuai REQUIREMENTS.md bagian 7: 1 Kaprodi, 6 dosen, 40 mahasiswa bernama, pengajuan disetujui dan menunggu sesuai tabel.
 - Judul dan uraian pengajuan realistis. Password di-hash.
 - Selesai jika: `kuota_terisi` tiap dosen sama dengan jumlah pengajuan disetujui (4, 2, 5, 3, 0, 4) dan Yuliani (2311010040) belum punya pengajuan.
+
+## Backlog
 
 ### Fase 2 — Backend (REST API)
 
