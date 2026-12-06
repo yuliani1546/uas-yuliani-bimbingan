@@ -33,10 +33,6 @@ _(kosong)_
 - Judul dan uraian pengajuan realistis. Password di-hash.
 - Selesai jika: `kuota_terisi` tiap dosen sama dengan jumlah pengajuan disetujui (4, 2, 5, 3, 0, 4) dan Yuliani (2311010040) belum punya pengajuan.
 
-## Backlog
-
-### Fase 2 — Backend (REST API)
-
 **T-04 Autentikasi dan peran**
 - `POST /login`, `POST /logout`, `GET /me` dengan Sanctum. Middleware `EnsureRole`.
 - Format error sesuai ARCHITECTURE.md (`KREDENSIAL_SALAH`, `TIDAK_TERAUTENTIKASI`, `DILARANG`).
@@ -45,6 +41,10 @@ _(kosong)_
 **T-05 Dosen dan pengajuan saya**
 - `GET /dosen` (dengan `sisa_kuota` dan `penuh`), `GET /pengajuan/saya`.
 - Selesai jika: data sesuai seeder dan mahasiswa tidak bisa melihat pengajuan orang lain.
+
+## Backlog
+
+### Fase 2 — Backend (REST API)
 
 **T-06 Ajukan dan batalkan pengajuan**
 - `POST /pengajuan` dengan FormRequest, `POST /pengajuan/{id}/batal`.

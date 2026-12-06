@@ -15,4 +15,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
 Route::middleware(['auth:sanctum', 'role:mahasiswa'])->group(function () {
     Route::get('/pengajuan/saya', [PengajuanController::class, 'saya']);
+    Route::post('/pengajuan', [PengajuanController::class, 'store']);
+    Route::post('/pengajuan/{id}/batal', [PengajuanController::class, 'batal']);
 });

@@ -2,12 +2,10 @@
 
 namespace App\Exceptions;
 
-use RuntimeException;
-
-class KredensialSalahException extends RuntimeException
+class KredensialSalahException extends ApiException
 {
     public function __construct()
     {
-        parent::__construct('NIM/NIP atau password salah.');
+        parent::__construct('NIM/NIP atau password salah.', 'KREDENSIAL_SALAH', 401);
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-use App\Exceptions\KredensialSalahException;
+use App\Exceptions\ApiException;
 use App\Http\Middleware\EnsureRole;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
@@ -45,7 +45,7 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             return match (true) {
-                $exception instanceof KredensialSalahException => $errorResponse($exception->getMessage(), 'KREDENSIAL_SALAH', 401),
+                $exception instanceof ApiException => $errorResponse($exception->getMessage(), $exception->errorCode, $exception->statusCode, $exception->errors),
                 $exception instanceof AuthenticationException => $errorResponse('Sesi berakhir. Masuk lagi.', 'TIDAK_TERAUTENTIKASI', 401),
                 $exception instanceof AccessDeniedHttpException => $errorResponse('Anda tidak punya akses ke halaman ini.', 'DILARANG', 403),
                 $exception instanceof ValidationException => $errorResponse('Isian belum benar.', 'VALIDASI_GAGAL', 422, $exception->errors()),
