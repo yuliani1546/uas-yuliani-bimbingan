@@ -1,14 +1,18 @@
 {
   "name": "uas-vibe-coding",
   "version": "1.0.0",
-  "description": "",
+  "description": "Thesis Guidance System - Kuota dan Bimbingan Tugas Akhir",
   "main": "index.js",
   "scripts": {
-  "test": "echo \"Error: no test specified\" && exit 1",
-  "start:backend": "php backend/artisan serve --port=8000",
-  "start:frontend": "npm --prefix frontend run dev",
-  "start": "concurrently -n api,web \"npm run start:backend\" \"npm run start:frontend\""
-},
+    "setup": "npm install && composer --working-dir=backend install && npm --prefix frontend install && php -r \"file_exists('backend/.env') || copy('backend/.env.example', 'backend/.env');\" && php -r \"file_exists('frontend/.env') || copy('frontend/.env.example', 'frontend/.env');\" && php backend/artisan key:generate && php backend/artisan migrate:fresh --seed",
+    "start:backend": "php backend/artisan serve --port=8000",
+    "start:frontend": "npm --prefix frontend run dev",
+    "start": "concurrently -n api,web \"npm run start:backend\" \"npm run start:frontend\"",
+    "reset-demo": "php backend/artisan migrate:fresh --seed",
+    "demo:konkurensi": "node scripts/uji-konkurensi.mjs",
+    "test": "cd backend && php artisan test",
+    "scan": "npx aislop scan backend && npx aislop scan frontend"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

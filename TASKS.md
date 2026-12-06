@@ -10,12 +10,6 @@ _(kosong)_
 
 ## Selesai
 
-_(kosong)_
-
-## Backlog
-
-### Fase 0 — Persiapan
-
 **T-00 Cek lingkungan**
 - Periksa di PowerShell: `php -v` (8.3), `composer -V`, `node -v` (20 atau lebih baru), `npm -v`.
 - Periksa MySQL 8 di port 3307 dengan path lengkap ke `mysql.exe` atau `-P 3307`. Jangan memakai MariaDB XAMPP di port 3306.
@@ -27,6 +21,8 @@ _(kosong)_
 - Buat `package.json` di root dengan skrip `setup`, `start`, `reset-demo`, `demo:konkurensi`, `test`, `scan` (lihat ARCHITECTURE.md bagian 9).
 - Buat `.gitignore`, `.env.example` di kedua folder, lalu `git init`.
 - Selesai jika: `npm start` menampilkan halaman Laravel di port 8000 dan Vue di port 5173.
+
+## Backlog
 
 ### Fase 1 — Database dan data
 
