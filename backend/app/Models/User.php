@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -12,37 +12,54 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
+    public const ROLE_MAHASISWA = 'mahasiswa';
+    public const ROLE_KAPRODI = 'kaprodi';
+
+    protected $table = 'users';
+
+    /** @var list<string> */
     protected $fillable = [
-        'name',
-        'email',
+        'username',
+        'nama',
         'password',
+        'role',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
+    /** @var list<string> */
     protected $hidden = [
         'password',
-        'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function pengajuan(): HasMany
+    {
+        return $this->hasMany(Pengajuan::class, 'mahasiswa_id');
+    }
+
+    public function pengajuanDiproses(): HasMany
+    {
+        return $this->hasMany(Pengajuan::class, 'diproses_oleh');
+    }
+
+    public function logAktivitas(): HasMany
+    {
+        return $this->hasMany(LogAktivitas::class, 'user_id');
+    }
+
+    public function isKaprodi(): bool
+    {
+        return $this->role === self::ROLE_KAPRODI;
+    }
+
+    public function isMahasiswa(): bool
+    {
+        return $this->role === self::ROLE_MAHASISWA;
     }
 }

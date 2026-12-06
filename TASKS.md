@@ -22,15 +22,15 @@ _(kosong)_
 - Buat `.gitignore`, `.env.example` di kedua folder, lalu `git init`.
 - Selesai jika: `npm start` menampilkan halaman Laravel di port 8000 dan Vue di port 5173.
 
-## Backlog
-
-### Fase 1 — Database dan data
-
 **T-02 Migrasi dan model**
 - Tabel `users`, `dosen`, `pengajuan`, `log_aktivitas` sesuai ERD.
 - Wajib: `CHECK` kuota dosen, `UNIQUE kunci_aktif`, ENUM status, semua FK.
 - Model dan relasi Eloquent.
 - Selesai jika: `migrate:fresh` sukses di MySQL 8 dan penulisan `kuota_terisi > kuota_maks` langsung lewat SQL ditolak.
+
+## Backlog
+
+### Fase 1 — Database dan data
 
 **T-03 Seeder data bernama**
 - Seed sesuai REQUIREMENTS.md bagian 7: 1 Kaprodi, 6 dosen, 40 mahasiswa bernama, pengajuan disetujui dan menunggu sesuai tabel.
