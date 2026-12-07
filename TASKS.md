@@ -42,10 +42,6 @@ _(kosong)_
 - `GET /dosen` (dengan `sisa_kuota` dan `penuh`), `GET /pengajuan/saya`.
 - Selesai jika: data sesuai seeder dan mahasiswa tidak bisa melihat pengajuan orang lain.
 
-## Backlog
-
-### Fase 2 — Backend (REST API)
-
 **T-06 Ajukan dan batalkan pengajuan**
 - `POST /pengajuan` dengan FormRequest, `POST /pengajuan/{id}/batal`.
 - Selesai jika: S-02, S-03, S-04 lolos.
@@ -55,6 +51,10 @@ _(kosong)_
 - `POST /pengajuan/{id}/setujui` dan `POST /pengajuan/{id}/tolak`, pemetaan exception ke 409.
 - `GET /pengajuan` (filter status dan dosen) untuk Kaprodi.
 - Selesai jika: S-05, S-06, S-10 lolos.
+
+## Backlog
+
+### Fase 2 — Backend (REST API)
 
 **T-08 Ubah kuota dan log**
 - `PATCH /dosen/{id}/kuota` dengan kunci baris dosen, `GET /log`.

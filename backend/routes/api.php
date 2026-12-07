@@ -18,3 +18,9 @@ Route::middleware(['auth:sanctum', 'role:mahasiswa'])->group(function () {
     Route::post('/pengajuan', [PengajuanController::class, 'store']);
     Route::post('/pengajuan/{id}/batal', [PengajuanController::class, 'batal']);
 });
+
+Route::middleware(['auth:sanctum', 'role:kaprodi'])->group(function () {
+    Route::get('/pengajuan', [PengajuanController::class, 'index']);
+    Route::post('/pengajuan/{id}/setujui', [PengajuanController::class, 'setujui']);
+    Route::post('/pengajuan/{id}/tolak', [PengajuanController::class, 'tolak']);
+});
