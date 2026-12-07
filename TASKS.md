@@ -52,10 +52,6 @@ _(kosong)_
 - `GET /pengajuan` (filter status dan dosen) untuk Kaprodi.
 - Selesai jika: S-05, S-06, S-10 lolos.
 
-## Backlog
-
-### Fase 2 — Backend (REST API)
-
 **T-08 Ubah kuota dan log**
 - `PATCH /dosen/{id}/kuota` dengan kunci baris dosen, `GET /log`.
 - Selesai jika: S-11 lolos.
@@ -63,6 +59,10 @@ _(kosong)_
 **T-09 Test Hard Problem**
 - `tests/Feature/PersetujuanKuotaTest` sesuai RULES.md bagian 9, plus test auth dan pengajuan.
 - Selesai jika: `npm test` hijau.
+
+## Backlog
+
+### Fase 2 — Backend (REST API)
 
 **T-10 Reset demo dan skrip multi-port**
 - `POST /demo/reset` (hanya `APP_ENV=local`).
