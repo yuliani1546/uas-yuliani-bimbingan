@@ -4,6 +4,7 @@ import BerandaView from '../views/BerandaView.vue';
 import DashboardKaprodiView from '../views/DashboardKaprodiView.vue';
 import LoginView from '../views/LoginView.vue';
 import NotFoundView from '../views/NotFoundView.vue';
+import PengajuanView from '../views/PengajuanView.vue';
 
 const routes = [
   {
@@ -21,6 +22,12 @@ const routes = [
     name: 'beranda',
     component: BerandaView,
     meta: { judul: 'Beranda Mahasiswa', peran: 'mahasiswa' },
+  },
+  {
+    path: '/pengajuan',
+    name: 'pengajuan',
+    component: PengajuanView,
+    meta: { judul: 'Ajukan Judul', peran: 'mahasiswa' },
   },
   {
     path: '/kaprodi',

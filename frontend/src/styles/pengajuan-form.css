@@ -1,0 +1,154 @@
+.pengajuan-ringkas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  border-left: 3px solid var(--gold-500);
+  border-radius: 10px;
+}
+
+.pengajuan-ringkas__label {
+  margin: 0 0 4px;
+  color: var(--gold-500);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pengajuan-ringkas h4 {
+  margin: 0 0 2px;
+  color: var(--wine-900);
+  font-size: 1rem;
+}
+
+.pengajuan-ringkas__bidang {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pengajuan-ringkas__kuota {
+  display: grid;
+  flex: 0 1 220px;
+  gap: 6px;
+}
+
+.pengajuan-ringkas__kuota p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pengajuan-alert {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  color: var(--wine-700);
+  background-color: var(--gold-50);
+  border: 1px solid var(--gold-500);
+  border-left-width: 4px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.pengajuan-form {
+  display: grid;
+  gap: 16px;
+}
+
+.pengajuan-field {
+  display: grid;
+  gap: 6px;
+}
+
+.pengajuan-field__label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.pengajuan-field label {
+  color: var(--wine-900);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pengajuan-field__hitung {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.pengajuan-field input,
+.pengajuan-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--wine-900);
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  border-radius: 9px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.pengajuan-field textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.pengajuan-field input::placeholder,
+.pengajuan-field textarea::placeholder {
+  color: var(--muted);
+}
+
+.pengajuan-field input:focus,
+.pengajuan-field textarea:focus {
+  background-color: var(--white);
+  border-color: var(--gold-500);
+}
+
+.pengajuan-field input[aria-invalid='true'],
+.pengajuan-field textarea[aria-invalid='true'] {
+  background-color: var(--white);
+  border-color: var(--wine-700);
+}
+
+.pengajuan-field__galat {
+  margin: 0;
+  color: var(--wine-700);
+  font-size: 12px;
+}
+
+.pengajuan-field__bantuan {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pengajuan-form__aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 4px;
+  padding-top: 18px;
+  border-top: 1px solid var(--cream-200);
+}
+
+@media (max-width: 640px) {
+  .pengajuan-form__aksi {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .pengajuan-form__aksi .pengajuan-tombol {
+    width: 100%;
+  }
+}

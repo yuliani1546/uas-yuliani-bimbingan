@@ -1,0 +1,77 @@
+.pengajuan-dosen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.pengajuan-dosen-opsi {
+  position: relative;
+  display: block;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.pengajuan-dosen-opsi:hover {
+  border-color: var(--gold-500);
+}
+
+.pengajuan-dosen-opsi:focus-within {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+.pengajuan-dosen-opsi--terpilih {
+  background-color: var(--gold-50);
+  border-color: var(--gold-500);
+}
+
+.pengajuan-dosen-opsi--penuh {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.pengajuan-dosen-opsi--penuh:hover {
+  border-color: transparent;
+}
+
+.pengajuan-dosen-opsi__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.pengajuan-dosen-opsi__aksi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 8px 12px;
+  color: var(--wine-700);
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pengajuan-dosen-opsi__aksi--terpilih {
+  color: var(--wine-900);
+  background-color: var(--gold-200);
+  border-color: var(--gold-500);
+}
+
+.pengajuan-dosen-opsi--penuh .pengajuan-dosen-opsi__aksi {
+  color: var(--grey-warm);
+  background-color: var(--cream-200);
+  border-color: var(--cream-200);
+}
+
+@media (max-width: 640px) {
+  .pengajuan-dosen-grid {
+    grid-template-columns: 1fr;
+  }
+}
