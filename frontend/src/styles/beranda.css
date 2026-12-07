@@ -1,0 +1,151 @@
+.beranda-page {
+  display: grid;
+  gap: 24px;
+}
+
+.beranda-banner {
+  padding: 26px 30px;
+  background: linear-gradient(135deg, var(--wine-600), var(--wine-700));
+  border-left: 4px solid var(--gold-500);
+  border-radius: 12px;
+}
+
+.beranda-banner__eyebrow {
+  margin: 0 0 6px;
+  color: var(--gold-200);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.beranda-banner h2 {
+  margin: 0;
+  color: var(--gold-200);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.2;
+}
+
+.beranda-banner__nim {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 4px 12px;
+  color: var(--gold-200);
+  border: 1px solid var(--gold-500);
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.beranda-state {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 22px 24px;
+  background-color: var(--white);
+  border: 1px solid var(--cream-200);
+  border-left: 4px solid var(--gold-500);
+  border-radius: 12px;
+}
+
+.beranda-state p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.beranda-state__spinner {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--cream-200);
+  border-top-color: var(--wine-600);
+  border-radius: 50%;
+  animation: beranda-putar 0.8s linear infinite;
+}
+
+@keyframes beranda-putar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.beranda-state--galat {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  border-left-color: var(--wine-700);
+}
+
+.beranda-state__judul {
+  margin: 0;
+  color: var(--wine-900);
+  font-size: 1.05rem;
+}
+
+.beranda-panel {
+  padding: 22px 24px;
+  background-color: var(--white);
+  border: 1px solid var(--cream-200);
+  border-radius: 12px;
+}
+
+.beranda-section {
+  display: grid;
+  gap: 16px;
+}
+
+.beranda-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.beranda-header h3 {
+  margin: 0;
+  color: var(--wine-900);
+  font-size: 1.15rem;
+}
+
+.beranda-eyebrow {
+  margin: 0 0 4px;
+  color: var(--gold-500);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.beranda-header__ringkasan {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dosen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.beranda-kosong {
+  margin: 0;
+  padding: 18px;
+  color: var(--muted);
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .beranda-banner {
+    padding: 20px;
+  }
+
+  .beranda-panel {
+    padding: 18px;
+  }
+}

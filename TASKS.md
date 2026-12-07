@@ -69,6 +69,10 @@ _(kosong)_
 - Satu kartu di tengah, field NIM/NIP dan password (ikon mata), tombol Masuk, pesan error dari API.
 - Selesai jika: login mahasiswa masuk ke `/beranda`, Kaprodi ke `/kaprodi`.
 
+**T-13 Beranda mahasiswa**
+- Banner sambutan, kartu status pengajuan (4 keadaan), ringkasan kuota semua dosen.
+- Selesai jika: S-01 lolos dengan akun Yuliani.
+
 ## Backlog
 
 ### Fase 2 — Backend (REST API)
@@ -79,10 +83,6 @@ _(kosong)_
 - Selesai jika: hasil selalu 5 berhasil, 5 `KUOTA_PENUH`, kuota akhir 5/5, diulang minimal 5 kali dengan hasil sama (S-09).
 
 ### Fase 3 — Frontend (Vue 3, Burgundy dan Gold)
-
-**T-13 Beranda mahasiswa**
-- Banner sambutan, kartu status pengajuan (4 keadaan), ringkasan kuota semua dosen.
-- Selesai jika: S-01 lolos dengan akun Yuliani.
 
 **T-14 Pengajuan 2 langkah**
 - Langkah 1 kartu dosen dengan meter (dosen penuh tidak bisa dipilih). Langkah 2 form judul, abstrak, latar belakang, rumusan masalah dengan validasi.

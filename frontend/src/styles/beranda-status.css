@@ -1,0 +1,98 @@
+.status-kosong {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding: 18px;
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  border-left: 3px solid var(--gold-500);
+  border-radius: 10px;
+}
+
+.status-kosong__judul {
+  margin: 0 0 4px;
+  color: var(--wine-900);
+  font-weight: 700;
+}
+
+.status-kosong__catatan {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status-pengajuan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--cream-200);
+}
+
+.status-pengajuan__info {
+  flex: 1 1 320px;
+}
+
+.status-pengajuan__judul {
+  margin: 0 0 4px;
+  color: var(--wine-900);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.status-pengajuan__meta {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-pengajuan__meta strong {
+  color: var(--wine-700);
+}
+
+.status-pengajuan__catatan {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.beranda-tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  color: var(--gold-200);
+  background-color: var(--wine-600);
+  border: 1px solid var(--wine-600);
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.beranda-tombol:hover {
+  color: var(--gold-200);
+  background-color: var(--wine-700);
+  border-color: var(--wine-700);
+}
+
+.beranda-state--galat .beranda-tombol {
+  margin-top: 4px;
+}
+
+@media (max-width: 480px) {
+  .status-kosong,
+  .status-pengajuan {
+    align-items: flex-start;
+  }
+
+  .status-kosong .beranda-tombol,
+  .status-pengajuan .beranda-tombol {
+    width: 100%;
+  }
+}
