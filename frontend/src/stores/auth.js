@@ -1,13 +1,15 @@
 import { computed, ref } from 'vue';
 import { defineStore } from 'pinia';
+import * as authApi from '../api/auth';
 
-function loadStoredUser() {
-  const raw = localStorage.getItem('user');
-  if (!raw) {
+function bacaUserTersimpan() {
+  const tersimpan = localStorage.getItem('user');
+  if (!tersimpan) {
     return null;
   }
+
   try {
-    return JSON.parse(raw);
+    return JSON.parse(tersimpan);
   } catch {
     localStorage.removeItem('user');
     return null;
@@ -15,24 +17,58 @@ function loadStoredUser() {
 }
 
 export const useAuthStore = defineStore('auth', () => {
-  const token = ref(localStorage.getItem('token') || '');
-  const user = ref(loadStoredUser());
+  const token = ref(localStorage.getItem('token') ?? '');
+  const user = ref(bacaUserTersimpan());
 
   const isAuthenticated = computed(() => Boolean(token.value));
-  const role = computed(() => user.value?.role || null);
+  const role = computed(() => user.value?.role ?? null);
 
-  function setSession(newToken, newUser) {
-    token.value = newToken;
-    user.value = newUser;
-    localStorage.setItem('token', newToken);
-    localStorage.setItem('user', JSON.stringify(newUser));
+  function simpanSesi(tokenBaru, userBaru) {
+    token.value = tokenBaru;
+    user.value = userBaru;
+    localStorage.setItem('token', tokenBaru);
+    localStorage.setItem('user', JSON.stringify(userBaru));
   }
 
-  function clearSession() {
+  function hapusSesi() {
     token.value = '';
     user.value = null;
     localStorage.removeItem('token');
     localStorage.removeItem('user');
+  }
+
+  async function login(kredensial) {
+    const sesi = await authApi.masuk(kredensial);
+    simpanSesi(sesi.token, sesi.user);
+    return sesi.user;
+  }
+
+  async function logout() {
+    try {
+      await authApi.keluar();
+    } finally {
+      hapusSesi();
+    }
+  }
+
+  async function muatProfil() {
+    if (!token.value) {
+      return null;
+    }
+
+    try {
+      const profil = await authApi.ambilProfil();
+      user.value = profil;
+      localStorage.setItem('user', JSON.stringify(profil));
+      return profil;
+    } catch (kesalahan) {
+      if (kesalahan.response?.status === 401) {
+        hapusSesi();
+        return null;
+      }
+
+      throw kesalahan;
+    }
   }
 
   return {
@@ -40,7 +76,9 @@ export const useAuthStore = defineStore('auth', () => {
     user,
     isAuthenticated,
     role,
-    setSession,
-    clearSession,
+    login,
+    logout,
+    muatProfil,
+    hapusSesi,
   };
 });

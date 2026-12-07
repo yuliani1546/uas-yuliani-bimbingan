@@ -60,6 +60,11 @@ _(kosong)_
 - `tests/Feature/PersetujuanKuotaTest` sesuai RULES.md bagian 9, plus test auth dan pengajuan.
 - Selesai jika: `npm test` hijau.
 
+**T-11 Fondasi tampilan**
+- `tokens.css` (palet RULES.md bagian 7), `base.css`, router dengan guard peran, store `auth`, client Axios dengan interceptor, `AuthLayout`, `AppLayout` (sidebar dan header), `ToastHost`.
+- Komponen `KuotaMeter`, `DosenCard`, `StatusBadge`, `StatCard`.
+- Selesai jika: layout tampil dengan palet benar, tanpa warna hijau atau biru.
+
 ## Backlog
 
 ### Fase 2 — Backend (REST API)
@@ -70,11 +75,6 @@ _(kosong)_
 - Selesai jika: hasil selalu 5 berhasil, 5 `KUOTA_PENUH`, kuota akhir 5/5, diulang minimal 5 kali dengan hasil sama (S-09).
 
 ### Fase 3 — Frontend (Vue 3, Burgundy dan Gold)
-
-**T-11 Fondasi tampilan**
-- `tokens.css` (palet RULES.md bagian 7), `base.css`, router dengan guard peran, store `auth`, client Axios dengan interceptor, `AuthLayout`, `AppLayout` (sidebar dan header), `ToastHost`.
-- Komponen `KuotaMeter`, `DosenCard`, `StatusBadge`, `StatCard`.
-- Selesai jika: layout tampil dengan palet benar, tanpa warna hijau atau biru.
 
 **T-12 Halaman login**
 - Satu kartu di tengah, field NIM/NIP dan password (ikon mata), tombol Masuk, pesan error dari API.

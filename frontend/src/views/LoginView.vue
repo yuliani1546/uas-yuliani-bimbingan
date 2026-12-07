@@ -1,49 +1,65 @@
 <script setup>
-import { useAuthStore } from '../stores/auth';
-
-const authStore = useAuthStore();
+import AuthLayout from '../layouts/AuthLayout.vue';
 </script>
 
 <template>
-  <main class="placeholder-page">
-    <section class="placeholder-card">
-      <h1>Sistem Bimbingan Tugas Akhir</h1>
-      <p>Frontend Vue 3, Router, Pinia, dan Axios siap.</p>
-      <p v-if="authStore.isAuthenticated">Sesi aktif terdeteksi.</p>
-    </section>
-  </main>
+  <AuthLayout>
+    <div class="login-intro">
+      <p class="login-intro__merek">Thesis Guidance</p>
+      <h1>Masuk ke ruang bimbingan</h1>
+      <p class="login-intro__deskripsi">
+        Kelola pengajuan judul tugas akhir dan pantau kuota dosen pembimbing dalam satu tempat.
+      </p>
+
+      <div class="login-intro__catatan">
+        <span class="login-intro__label">Akses akun</span>
+        <p>Mahasiswa memakai NIM. Kaprodi memakai NIP.</p>
+      </div>
+    </div>
+  </AuthLayout>
 </template>
 
 <style scoped>
-.placeholder-page {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background-color: #faf5ec;
-  color: #3b1520;
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  padding: 24px;
+.login-intro__merek {
+  margin-bottom: 18px;
+  color: var(--gold-500);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-.placeholder-card {
-  max-width: 440px;
-  width: 100%;
-  background-color: #ffffff;
-  border: 1px solid #e6d9c3;
-  border-top: 4px solid #7b1e3a;
-  border-radius: 12px;
-  padding: 32px;
-  text-align: center;
+.login-intro h1 {
+  margin-bottom: 12px;
+  color: var(--wine-600);
+  font-size: 1.8rem;
+  line-height: 1.2;
 }
 
-.placeholder-card h1 {
-  margin: 0 0 12px;
-  font-size: 1.5rem;
-  color: #7b1e3a;
+.login-intro__deskripsi {
+  margin-bottom: 24px;
+  color: var(--muted);
 }
 
-.placeholder-card p {
-  margin: 0;
-  color: #7a5c63;
+.login-intro__catatan {
+  padding: 14px 16px;
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  border-left: 3px solid var(--gold-500);
+  border-radius: 10px;
+}
+
+.login-intro__label {
+  color: var(--wine-700);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.login-intro__catatan p {
+  margin: 4px 0 0;
+  color: var(--wine-900);
+  font-size: 14px;
 }
 </style>
