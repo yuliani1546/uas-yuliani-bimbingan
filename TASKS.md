@@ -65,6 +65,10 @@ _(kosong)_
 - Komponen `KuotaMeter`, `DosenCard`, `StatusBadge`, `StatCard`.
 - Selesai jika: layout tampil dengan palet benar, tanpa warna hijau atau biru.
 
+**T-12 Halaman login**
+- Satu kartu di tengah, field NIM/NIP dan password (ikon mata), tombol Masuk, pesan error dari API.
+- Selesai jika: login mahasiswa masuk ke `/beranda`, Kaprodi ke `/kaprodi`.
+
 ## Backlog
 
 ### Fase 2 — Backend (REST API)
@@ -75,10 +79,6 @@ _(kosong)_
 - Selesai jika: hasil selalu 5 berhasil, 5 `KUOTA_PENUH`, kuota akhir 5/5, diulang minimal 5 kali dengan hasil sama (S-09).
 
 ### Fase 3 — Frontend (Vue 3, Burgundy dan Gold)
-
-**T-12 Halaman login**
-- Satu kartu di tengah, field NIM/NIP dan password (ikon mata), tombol Masuk, pesan error dari API.
-- Selesai jika: login mahasiswa masuk ke `/beranda`, Kaprodi ke `/kaprodi`.
 
 **T-13 Beranda mahasiswa**
 - Banner sambutan, kartu status pengajuan (4 keadaan), ringkasan kuota semua dosen.
