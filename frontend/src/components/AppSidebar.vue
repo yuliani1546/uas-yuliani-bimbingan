@@ -14,7 +14,10 @@ const menu = computed(() => {
   }
 
   if (authStore.role === 'mahasiswa') {
-    return [{ nama: 'beranda', label: 'Beranda', tujuan: { name: 'beranda' } }];
+    return [
+      { nama: 'beranda', label: 'Beranda', tujuan: { name: 'beranda' } },
+      { nama: 'status', label: 'Status', tujuan: { name: 'status' } },
+    ];
   }
 
   return [];

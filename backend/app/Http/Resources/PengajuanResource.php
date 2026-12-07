@@ -13,6 +13,9 @@ class PengajuanResource extends JsonResource
         return [
             'id' => $this->id,
             'judul' => $this->judul,
+            'abstrak' => $this->abstrak,
+            'latar_belakang' => $this->latar_belakang,
+            'rumusan_masalah' => $this->rumusan_masalah,
             'status' => $this->status,
             'alasan_penolakan' => $this->alasan_penolakan,
             'dosen_id' => $this->dosen_id,

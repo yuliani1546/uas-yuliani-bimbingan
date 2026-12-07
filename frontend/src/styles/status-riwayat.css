@@ -1,0 +1,98 @@
+.status-riwayat {
+  display: grid;
+  gap: 16px;
+  padding: 22px 24px;
+  background-color: var(--white);
+  border: 1px solid var(--cream-200);
+  border-radius: 12px;
+}
+
+.status-riwayat__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status-riwayat__eyebrow {
+  margin: 0 0 4px;
+  color: var(--gold-500);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.status-riwayat__header h3 {
+  margin: 0;
+  color: var(--wine-900);
+  font-size: 1.1rem;
+}
+
+.status-riwayat__ringkasan {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-riwayat__daftar {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status-riwayat__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  border-radius: 10px;
+}
+
+.status-riwayat__utama {
+  min-width: 0;
+}
+
+.status-riwayat__tanggal {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-riwayat__item h4 {
+  margin: 0 0 4px;
+  color: var(--wine-900);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.status-riwayat__meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.status-riwayat__alasan {
+  margin: 6px 0 0;
+  color: var(--wine-700);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .status-riwayat {
+    padding: 18px;
+  }
+}

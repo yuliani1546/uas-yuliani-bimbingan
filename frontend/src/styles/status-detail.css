@@ -1,0 +1,220 @@
+.status-detail {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  padding: 24px;
+  background-color: var(--white);
+  border: 1px solid var(--cream-200);
+  border-radius: 12px;
+}
+
+.status-detail__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.status-detail__judul {
+  min-width: 0;
+}
+
+.status-detail__eyebrow {
+  margin: 0 0 6px;
+  color: var(--gold-500);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.status-detail__judul h3 {
+  margin: 0;
+  color: var(--wine-900);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.status-detail__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 16px 18px;
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  border-radius: 10px;
+}
+
+.status-detail__meta div {
+  min-width: 0;
+}
+
+.status-detail__meta dt {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-detail__meta dd {
+  margin: 4px 0 0;
+  color: var(--wine-900);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.status-detail__sorotan {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 10px;
+}
+
+.status-detail__sorotan--disetujui {
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  border-left: 4px solid var(--gold-500);
+}
+
+.status-detail__sorotan--ditolak {
+  background-color: var(--gold-50);
+  border: 1px solid var(--gold-500);
+  border-left-width: 4px;
+}
+
+.status-detail__sorotan--dibatalkan {
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  border-left: 4px solid var(--wine-700);
+}
+
+.status-detail__sorotan-label {
+  margin: 0;
+  color: var(--wine-700);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.status-detail__sorotan-nama {
+  margin: 0;
+  color: var(--wine-900);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.status-detail__sorotan-catatan {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-detail__sorotan-alasan {
+  margin: 0;
+  color: var(--wine-700);
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.status-detail__tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-height: 40px;
+  margin-top: 6px;
+  padding: 9px 16px;
+  color: var(--gold-200);
+  background-color: var(--wine-600);
+  border: 1px solid var(--wine-600);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status-detail__tombol:hover {
+  color: var(--gold-200);
+  background-color: var(--wine-700);
+  border-color: var(--wine-700);
+}
+
+.status-detail__tombol--sekunder {
+  margin-top: 0;
+  color: var(--wine-700);
+  background-color: var(--white);
+  border-color: var(--cream-200);
+}
+
+.status-detail__tombol--sekunder:hover:not(:disabled) {
+  color: var(--wine-900);
+  background-color: var(--cream-50);
+  border-color: var(--gold-500);
+}
+
+.status-detail__aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid var(--cream-200);
+}
+
+.status-detail__aksi-catatan {
+  max-width: 380px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-detail__bagian {
+  display: grid;
+  gap: 6px;
+}
+
+.status-detail__bagian h4 {
+  margin: 0;
+  color: var(--wine-700);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.status-detail__bagian p {
+  margin: 0;
+  color: var(--wine-900);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+@media (max-width: 480px) {
+  .status-detail {
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .status-detail__meta {
+    padding: 14px;
+  }
+
+  .status-detail__aksi {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .status-detail__aksi .status-detail__tombol {
+    width: 100%;
+  }
+}

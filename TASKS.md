@@ -77,6 +77,10 @@ _(kosong)_
 - Langkah 1 kartu dosen dengan meter (dosen penuh tidak bisa dipilih). Langkah 2 form judul, abstrak, latar belakang, rumusan masalah dengan validasi.
 - Selesai jika: S-02, S-03, S-04 lolos dari UI dengan pesan error yang jelas.
 
+**T-15 Status pengajuan**
+- Riwayat, status berwarna, alasan penolakan, tombol Batalkan untuk yang menunggu.
+- Selesai jika: tampilan berubah benar setelah Kaprodi memproses.
+
 ## Backlog
 
 ### Fase 2 — Backend (REST API)
@@ -87,10 +91,6 @@ _(kosong)_
 - Selesai jika: hasil selalu 5 berhasil, 5 `KUOTA_PENUH`, kuota akhir 5/5, diulang minimal 5 kali dengan hasil sama (S-09).
 
 ### Fase 3 — Frontend (Vue 3, Burgundy dan Gold)
-
-**T-15 Status pengajuan**
-- Riwayat, status berwarna, alasan penolakan, tombol Batalkan untuk yang menunggu.
-- Selesai jika: tampilan berubah benar setelah Kaprodi memproses.
 
 **T-16 Dashboard dan pengajuan masuk (Kaprodi)**
 - Dashboard dengan `StatCard`. Daftar pengajuan dengan filter, tombol Setujui dan Tolak (dialog alasan), penanda "Dosen penuh".

@@ -95,6 +95,9 @@ class DosenPengajuanTest extends TestCase
                 'data' => ['*' => [
                     'id',
                     'judul',
+                    'abstrak',
+                    'latar_belakang',
+                    'rumusan_masalah',
                     'status',
                     'alasan_penolakan',
                     'dosen_id',
@@ -119,6 +122,9 @@ class DosenPengajuanTest extends TestCase
             array_column($riwayat, 'nama_dosen')
         );
         $this->assertSame(Pengajuan::STATUS_DIBATALKAN, $riwayat[0]['status']);
+        $this->assertSame($pengajuanBaru->abstrak, $riwayat[0]['abstrak']);
+        $this->assertSame($pengajuanLama->latar_belakang, $riwayat[1]['latar_belakang']);
+        $this->assertSame($pengajuanLama->rumusan_masalah, $riwayat[1]['rumusan_masalah']);
         $this->assertSame('Topik perlu dipersempit.', $riwayat[1]['alasan_penolakan']);
     }
 
