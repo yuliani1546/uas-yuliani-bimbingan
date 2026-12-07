@@ -10,6 +10,7 @@
     "start": "concurrently -n api,web \"npm run start:backend\" \"npm run start:frontend\"",
     "reset-demo": "php backend/artisan migrate:fresh --seed",
     "demo:konkurensi": "node scripts/uji-konkurensi.mjs",
+    "uji:konkurensi": "node scripts/uji-konkurensi.mjs",
     "test": "cd backend && php artisan test",
     "scan": "npx aislop scan backend && npx aislop scan frontend"
   },

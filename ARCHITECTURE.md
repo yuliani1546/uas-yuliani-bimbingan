@@ -186,7 +186,7 @@ Basis URL `http://127.0.0.1:8000/api`. Autentikasi Bearer token (Sanctum). Semua
 | POST | `/pengajuan/{id}/setujui` | kaprodi | **Hard Problem** |
 | POST | `/pengajuan/{id}/tolak` | kaprodi | Body `alasan` |
 | GET | `/log` | kaprodi | Log aktivitas terbaru |
-| POST | `/demo/reset` | kaprodi | Jalankan ulang seeder. Hanya jika `APP_ENV=local`. |
+| POST | `/demo/reset` | kaprodi | Jalankan ulang seeder. Hanya jika `APP_ENV` bukan `production`. |
 
 ### Format respons
 

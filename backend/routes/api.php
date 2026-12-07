@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DemoController;
 use App\Http\Controllers\DosenController;
 use App\Http\Controllers\LogController;
 use App\Http\Controllers\PengajuanController;
@@ -26,4 +27,5 @@ Route::middleware(['auth:sanctum', 'role:kaprodi'])->group(function () {
     Route::post('/pengajuan/{id}/tolak', [PengajuanController::class, 'tolak']);
     Route::patch('/dosen/{id}/kuota', [DosenController::class, 'ubahKuota']);
     Route::get('/log', [LogController::class, 'index']);
+    Route::post('/demo/reset', [DemoController::class, 'reset']);
 });

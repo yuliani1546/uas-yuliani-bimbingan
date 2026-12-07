@@ -54,7 +54,7 @@ Nama harus menjelaskan isi. Dilarang nama generik: `data`, `temp`, `result`, `ha
 - Validasi di server walaupun UI sudah memvalidasi.
 - Pesan login salah tidak membedakan "NIM tidak ada" dan "password salah".
 - `.env` tidak masuk git. Sediakan `.env.example`.
-- `POST /demo/reset` hanya aktif bila `APP_ENV=local`.
+- `POST /demo/reset` hanya aktif bila `APP_ENV` bukan `production`.
 - CORS hanya untuk origin frontend yang dikenal.
 
 ## 6. Aturan frontend (Vue 3)
