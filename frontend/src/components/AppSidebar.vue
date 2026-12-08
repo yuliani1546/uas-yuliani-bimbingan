@@ -10,7 +10,14 @@ const tautanBeranda = computed(() => (authStore.role === 'kaprodi' ? '/kaprodi' 
 
 const menu = computed(() => {
   if (authStore.role === 'kaprodi') {
-    return [{ nama: 'kaprodi', label: 'Dashboard', tujuan: { name: 'kaprodi' } }];
+    return [
+      { nama: 'kaprodi', label: 'Dashboard', tujuan: { name: 'kaprodi' } },
+      {
+        nama: 'pengajuan-kaprodi',
+        label: 'Pengajuan masuk',
+        tujuan: { name: 'pengajuan-kaprodi' },
+      },
+    ];
   }
 
   if (authStore.role === 'mahasiswa') {
@@ -40,6 +47,7 @@ const menu = computed(() => {
         v-for="item in menu"
         :key="item.nama"
         class="app-nav__tautan"
+        exact-active-class="app-nav__tautan--aktif"
         :to="item.tujuan"
       >
         <span class="app-nav__penanda" aria-hidden="true"></span>
@@ -132,7 +140,7 @@ const menu = computed(() => {
   color: var(--gold-200);
 }
 
-.app-nav__tautan.router-link-active {
+.app-nav__tautan--aktif {
   background-color: var(--gold-500);
   color: var(--wine-900);
 }

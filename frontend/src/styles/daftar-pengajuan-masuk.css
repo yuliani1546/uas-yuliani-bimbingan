@@ -1,0 +1,221 @@
+.pengajuan-masuk {
+  overflow: hidden;
+  background-color: var(--white);
+  border: 1px solid var(--cream-200);
+  border-radius: 12px;
+}
+
+.pengajuan-masuk__kepala,
+.pengajuan-masuk__baris {
+  display: grid;
+  grid-template-columns:
+    minmax(140px, 0.9fr)
+    minmax(0, 1.9fr)
+    minmax(140px, 0.9fr)
+    auto
+    minmax(150px, auto);
+  gap: 16px;
+  align-items: center;
+  padding: 14px 20px;
+}
+
+.pengajuan-masuk__kepala {
+  color: var(--muted);
+  background-color: var(--cream-50);
+  border-bottom: 1px solid var(--cream-200);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pengajuan-masuk__daftar {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pengajuan-masuk__baris + .pengajuan-masuk__baris {
+  border-top: 1px solid var(--cream-200);
+}
+
+.pengajuan-masuk__mahasiswa,
+.pengajuan-masuk__judul,
+.pengajuan-masuk__dosen {
+  min-width: 0;
+}
+
+.pengajuan-masuk__nama {
+  margin: 0 0 2px;
+  color: var(--wine-900);
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.pengajuan-masuk__nim,
+.pengajuan-masuk__tanggal,
+.pengajuan-masuk__nama-dosen {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.pengajuan-masuk__judul-teks {
+  margin: 0 0 4px;
+  color: var(--wine-900);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.pengajuan-masuk__alasan {
+  margin: 6px 0 0;
+  color: var(--wine-700);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pengajuan-masuk__penuh {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  color: var(--wine-900);
+  background-color: var(--gold-50);
+  border: 1px solid var(--gold-500);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pengajuan-masuk__status {
+  justify-self: start;
+}
+
+.pengajuan-masuk__aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.pengajuan-masuk__tombol {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 14px;
+  color: var(--gold-200);
+  background-color: var(--wine-600);
+  border: 1px solid var(--wine-600);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pengajuan-masuk__tombol:hover:not(:disabled) {
+  color: var(--gold-200);
+  background-color: var(--wine-700);
+  border-color: var(--wine-700);
+}
+
+.pengajuan-masuk__tombol--tolak {
+  color: var(--wine-700);
+  background-color: var(--white);
+  border-color: var(--cream-200);
+}
+
+.pengajuan-masuk__tombol--tolak:hover:not(:disabled) {
+  color: var(--wine-900);
+  background-color: var(--cream-50);
+  border-color: var(--wine-700);
+}
+
+.pengajuan-masuk__spinner {
+  flex: 0 0 13px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--gold-200);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: pengajuan-masuk-putar 0.7s linear infinite;
+}
+
+@keyframes pengajuan-masuk-putar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pengajuan-masuk__kosong-aksi {
+  color: var(--cream-200);
+}
+
+@media (max-width: 1000px) {
+  .pengajuan-masuk__kepala {
+    display: none;
+  }
+
+  .pengajuan-masuk__baris {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 14px;
+    padding: 16px 18px;
+  }
+
+  .pengajuan-masuk__mahasiswa {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .pengajuan-masuk__status {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .pengajuan-masuk__judul {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .pengajuan-masuk__dosen {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .pengajuan-masuk__aksi {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 560px) {
+  .pengajuan-masuk__baris {
+    grid-template-columns: 1fr;
+  }
+
+  .pengajuan-masuk__mahasiswa,
+  .pengajuan-masuk__status,
+  .pengajuan-masuk__judul,
+  .pengajuan-masuk__dosen,
+  .pengajuan-masuk__aksi {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .pengajuan-masuk__status {
+    justify-self: start;
+  }
+
+  .pengajuan-masuk__aksi {
+    justify-content: stretch;
+    margin-top: 4px;
+  }
+
+  .pengajuan-masuk__aksi .pengajuan-masuk__tombol {
+    flex: 1;
+  }
+}

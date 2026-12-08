@@ -86,13 +86,13 @@ _(kosong)_
 - `scripts/uji-konkurensi.mjs`: jalankan `php artisan serve` di port 8001–8010, login Kaprodi, reset, tembak 1 persetujuan per port serentak untuk 10 pengajuan Dr. Rizky Maulana, cetak tabel hasil, matikan semua server.
 - Selesai jika: hasil selalu 5 berhasil, 5 `KUOTA_PENUH`, kuota akhir 5/5, diulang minimal 5 kali dengan hasil sama (S-09).
 
-## Backlog
-
-### Fase 3 — Frontend (Vue 3, Burgundy dan Gold)
-
 **T-16 Dashboard dan pengajuan masuk (Kaprodi)**
 - Dashboard dengan `StatCard`. Daftar pengajuan dengan filter, tombol Setujui dan Tolak (dialog alasan), penanda "Dosen penuh".
 - Selesai jika: S-05 dan S-06 lolos dari UI.
+
+## Backlog
+
+### Fase 3 — Frontend (Vue 3, Burgundy dan Gold)
 
 **T-17 Dosen dan kuota (Kaprodi)**
 - Daftar dosen dengan meter, ubah `kuota_maks`.

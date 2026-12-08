@@ -90,31 +90,3 @@ p {
   color: var(--gold-200);
   opacity: 0.85;
 }
-
-.panel-informasi {
-  padding: 24px;
-  background-color: var(--white);
-  border: 1px solid var(--cream-200);
-  border-radius: 12px;
-}
-
-.panel-informasi h3 {
-  margin-bottom: 6px;
-  color: var(--wine-700);
-}
-
-.panel-informasi__daftar {
-  display: grid;
-  gap: 12px;
-  margin: 16px 0 0;
-  padding-left: 20px;
-}
-
-.panel-informasi__daftar li {
-  color: var(--muted);
-}
-
-.panel-informasi__daftar strong {
-  display: block;
-  color: var(--wine-900);
-}

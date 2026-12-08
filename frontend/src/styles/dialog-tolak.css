@@ -1,0 +1,231 @@
+.dialog-tolak {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.dialog-tolak::before {
+  position: fixed;
+  inset: 0;
+  background-color: var(--wine-900);
+  content: '';
+  opacity: 0.55;
+}
+
+.dialog-tolak__panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 18px;
+  width: min(520px, 100%);
+  max-height: calc(100vh - 40px);
+  padding: 24px;
+  overflow-y: auto;
+  background-color: var(--white);
+  border: 1px solid var(--cream-200);
+  border-top: 4px solid var(--wine-600);
+  border-radius: 12px;
+}
+
+.dialog-tolak__kepala {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.dialog-tolak__eyebrow {
+  margin: 0 0 4px;
+  color: var(--gold-500);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dialog-tolak__kepala h2 {
+  margin: 0;
+  color: var(--wine-900);
+  font-size: 1.25rem;
+}
+
+.dialog-tolak__tutup {
+  padding: 0 4px;
+  color: var(--muted);
+  background-color: transparent;
+  border: 0;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.dialog-tolak__tutup:hover:not(:disabled) {
+  color: var(--wine-700);
+}
+
+.dialog-tolak__ringkas {
+  padding: 14px 16px;
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  border-left: 3px solid var(--gold-500);
+  border-radius: 10px;
+}
+
+.dialog-tolak__nama {
+  margin: 0 0 4px;
+  color: var(--wine-700);
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.dialog-tolak__judul {
+  margin: 0;
+  color: var(--wine-900);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.dialog-tolak__form {
+  display: grid;
+  gap: 16px;
+}
+
+.dialog-tolak__field {
+  display: grid;
+  gap: 6px;
+}
+
+.dialog-tolak__label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.dialog-tolak__label label {
+  color: var(--wine-900);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dialog-tolak__label span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.dialog-tolak__field textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 10px 12px;
+  color: var(--wine-900);
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  border-radius: 9px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.dialog-tolak__field textarea:focus {
+  background-color: var(--white);
+  border-color: var(--gold-500);
+}
+
+.dialog-tolak__field textarea[aria-invalid='true'] {
+  background-color: var(--white);
+  border-color: var(--wine-700);
+}
+
+.dialog-tolak__galat {
+  margin: 0;
+  color: var(--wine-700);
+  font-size: 12px;
+}
+
+.dialog-tolak__bantuan {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dialog-tolak__aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  padding-top: 16px;
+  border-top: 1px solid var(--cream-200);
+}
+
+.dialog-tolak__tombol {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 18px;
+  color: var(--gold-200);
+  background-color: var(--wine-600);
+  border: 1px solid var(--wine-600);
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dialog-tolak__tombol:hover:not(:disabled) {
+  color: var(--gold-200);
+  background-color: var(--wine-700);
+  border-color: var(--wine-700);
+}
+
+.dialog-tolak__tombol--sekunder {
+  color: var(--wine-700);
+  background-color: var(--white);
+  border-color: var(--cream-200);
+}
+
+.dialog-tolak__tombol--sekunder:hover:not(:disabled) {
+  color: var(--wine-900);
+  background-color: var(--cream-50);
+  border-color: var(--gold-500);
+}
+
+.dialog-tolak__spinner {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--gold-200);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: dialog-tolak-putar 0.7s linear infinite;
+}
+
+@keyframes dialog-tolak-putar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .dialog-tolak {
+    padding: 14px;
+  }
+
+  .dialog-tolak__panel {
+    max-height: calc(100vh - 28px);
+    padding: 18px;
+  }
+
+  .dialog-tolak__aksi {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-tolak__aksi .dialog-tolak__tombol {
+    width: 100%;
+  }
+}

@@ -4,6 +4,7 @@ import BerandaView from '../views/BerandaView.vue';
 import DashboardKaprodiView from '../views/DashboardKaprodiView.vue';
 import LoginView from '../views/LoginView.vue';
 import NotFoundView from '../views/NotFoundView.vue';
+import PengajuanKaprodiView from '../views/PengajuanKaprodiView.vue';
 import PengajuanView from '../views/PengajuanView.vue';
 import StatusView from '../views/StatusView.vue';
 
@@ -41,6 +42,12 @@ const routes = [
     name: 'kaprodi',
     component: DashboardKaprodiView,
     meta: { judul: 'Dashboard Kaprodi', peran: 'kaprodi' },
+  },
+  {
+    path: '/kaprodi/pengajuan',
+    name: 'pengajuan-kaprodi',
+    component: PengajuanKaprodiView,
+    meta: { judul: 'Pengajuan Masuk', peran: 'kaprodi' },
   },
   {
     path: '/:pathMatch(.*)*',
